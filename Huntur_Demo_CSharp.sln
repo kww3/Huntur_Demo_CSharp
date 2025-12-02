@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Huntur_Demo_CSharp", "Huntur_Demo_CSharp\Huntur_Demo_CSharp.csproj", "{15F7C525-9566-4024-BD1C-3B6C3EC088D1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Huntur_Demo_API", "Huntur_Demo_API\Huntur_Demo_API.csproj", "{F1DF7155-414A-49B2-B38E-DAE43929FB8B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Huntur_Demo_Shared", "Huntur_Demo_Shared\Huntur_Demo_Shared.csproj", "{358AA60C-97A3-49E0-BC6C-07FC577B861F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Huntur_Demo_User_Interface", "Huntur_Demo_User_Interface\Huntur_Demo_User_Interface.csproj", "{D2F13C24-35CC-4D24-83FC-AF8F28AFE6B3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{15F7C525-9566-4024-BD1C-3B6C3EC088D1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{15F7C525-9566-4024-BD1C-3B6C3EC088D1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{15F7C525-9566-4024-BD1C-3B6C3EC088D1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{15F7C525-9566-4024-BD1C-3B6C3EC088D1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1DF7155-414A-49B2-B38E-DAE43929FB8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1DF7155-414A-49B2-B38E-DAE43929FB8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1DF7155-414A-49B2-B38E-DAE43929FB8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1DF7155-414A-49B2-B38E-DAE43929FB8B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{358AA60C-97A3-49E0-BC6C-07FC577B861F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{358AA60C-97A3-49E0-BC6C-07FC577B861F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{358AA60C-97A3-49E0-BC6C-07FC577B861F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{358AA60C-97A3-49E0-BC6C-07FC577B861F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D2F13C24-35CC-4D24-83FC-AF8F28AFE6B3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D2F13C24-35CC-4D24-83FC-AF8F28AFE6B3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D2F13C24-35CC-4D24-83FC-AF8F28AFE6B3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D2F13C24-35CC-4D24-83FC-AF8F28AFE6B3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {61A82B32-BB02-472A-8776-BD38E83F4947}
+	EndGlobalSection
+EndGlobal

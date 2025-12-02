@@ -1,0 +1,31 @@
+﻿@using Huntur_Demo_Shared.Models
+@inject HttpClient Http
+
+@page "/jobsearch"
+
+<h3>Search Jobs</h3>
+
+<input @bind="zip" placeholder="Enter ZIP Code" />
+
+<button @onclick="Search">Search</button>
+
+<ul>
+    @if (jobs != null)
+    {
+        foreach (var job in jobs)
+        {
+            <li>@job.Title - @job.Company (@job.Location)</li>
+        }
+    }
+</ul>
+
+
+@code {
+    private string zip;
+    private List< Job> jobs;
+
+    private async Task Search()
+    {
+        jobs = await Http.GetFromJsonAsync<List<Job>>($"https://localhost:7281/api/jobs?zip={zip}");
+    }
+}
