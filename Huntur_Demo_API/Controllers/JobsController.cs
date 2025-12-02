@@ -11,29 +11,25 @@ namespace Huntur_Demo_API.Controllers
     public class JobsController : ControllerBase
     {
         private readonly OxylabsService _oxyService;
+
         public JobsController(OxylabsService oxyService)
         {
-            OxylabsService _oxyService;
             _oxyService = oxyService;
         }
+
         public string zc_placeholder;
-        /// <summary>
-        /// Runs a job search using Oxylabs and returns the raw results.
-        /// </summary>
         [HttpPost("search")]
-        public async Task<IActionResult> SearchJobs(JobsController a)
+        public async Task<IActionResult> SearchJobs([FromBody] Info_request request)
         {
-            //if (string.IsNullOrWhiteSpace(request.ZipCode))
-            //    return BadRequest("Query cannot be empty.");
-            //else
-            //{ zc_placeholder = request.ZipCode; }
-
-            var result = a._oxyService;
-            //var result = await oxyService.Main();
-
+            if (string.IsNullOrWhiteSpace(request.ZipCode))
+                return BadRequest("Query cannot be empty.");
+            else
+            { zc_placeholder = request.ZipCode; }
+            var result = await _oxyService.RunJobSearchAsync(zc_placeholder);
             return Ok(result);
         }
     }
+
 }
 
 

@@ -10,7 +10,15 @@ namespace Huntur_Demo_API.Services
 {
     public class OxylabsService
     {
-        public static async Task Main(/*string a*/)
+        private readonly HttpClient _client;
+
+        public OxylabsService(HttpClient client)
+        {
+            _client = client;
+            _client.BaseAddress = new Uri("https://realtime.oxylabs.io");
+        }
+
+        public async Task<string> RunJobSearchAsync(string zip_code)
         {
             const string Username = "";
             const string Password = "";
@@ -18,29 +26,21 @@ namespace Huntur_Demo_API.Services
             var parameters = new
             {
                 source = "google_search",
-                query = "Jobs near 41017" /*{}*/,
+                query = $"Jobs near {zip_code}",
                 parse = true,
                 context = new dynamic[] {
-                    new { key = "filter", value = 1 },
-                }
+                new { key = "filter", value = 1 },
+            }
             };
-
-            var client = new HttpClient();
-
-            Uri baseUri = new Uri("https://realtime.oxylabs.io");
-            client.BaseAddress = baseUri;
 
             var requestMessage = new HttpRequestMessage(HttpMethod.Post, "/v1/queries");
             requestMessage.Content = JsonContent.Create(parameters);
 
-            var authenticationString = $"{Username}:{Password}";
-            var base64EncodedAuthenticationString = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(authenticationString));
-            requestMessage.Headers.Add("Authorization", "Basic " + base64EncodedAuthenticationString);
+            var auth = Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes($"{Username}:{Password}"));
+            requestMessage.Headers.Add("Authorization", "Basic " + auth);
 
-            var response = await client.SendAsync(requestMessage);
-            var contents = await response.Content.ReadAsStringAsync();
-
-            Console.WriteLine(contents);
+            var response = await _client.SendAsync(requestMessage);
+            return await response.Content.ReadAsStringAsync();
         }
     }
 }
